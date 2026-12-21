@@ -1,0 +1,49 @@
+{
+  "scenario": "S3_speed",
+  "measured_at": "2026-12-19T16:35:28",
+  "model": "birlesik_v8s_640@640",
+  "weights": "C:\\Users\\emin_\\OneDrive\\Desktop\\GrupProjesi\\VisQC\\models\\birlesik_v8s_640.pt",
+  "imgsz": 640,
+  "device": "cpu",
+  "source": "1",
+  "frame_resolution": "504x720",
+  "camera_backend": "MSMF",
+  "camera_resolution": "1280x720",
+  "camera_crop": [
+    388,
+    0,
+    504,
+    720
+  ],
+  "camera_threaded": true,
+  "camera_frames_dropped": 5143,
+  "duration_s": 300.1,
+  "frames": 3979,
+  "fps_mean": 13.26,
+  "infer_ms": {
+    "mean": 75.39,
+    "p50": 75.33,
+    "p95": 81.79,
+    "max": 153.21
+  },
+  "end_to_end_ms": {
+    "mean": 75.4,
+    "p50": 75.34,
+    "p95": 81.8,
+    "max": 153.23
+  },
+  "target_fps_cpu": 10.0,
+  "pass": true,
+  "system": {
+    "os": "Windows 11 (10.0.26300)",
+    "python": "3.12.16",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "logical_cores": 20,
+    "device": "cpu",
+    "cuda_visible_devices": "-1",
+    "torch": "2.14.1+cu126",
+    "torch_threads": 8,
+    "cuda_available": false,
+    "ultralytics": "8.4.230"
+  }
+}

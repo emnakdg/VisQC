@@ -1,0 +1,86 @@
+{
+  "scenario": "S7_severstal",
+  "seed": 77,
+  "n_per_label": 500,
+  "defect_conf": 0.5,
+  "models": {
+    "birlesik_v8s_640": {
+      "ayni_kaynak": {
+        "n": 1000,
+        "n_nok": 500,
+        "n_ok": 500,
+        "tp": 400,
+        "fn_yanlis_kabul": 100,
+        "fp_yanlis_ret": 11,
+        "tn": 489,
+        "accuracy": 0.889,
+        "precision": 0.9732,
+        "recall": 0.8,
+        "f1": 0.8781,
+        "miss_rate": 0.2,
+        "false_reject_rate": 0.022
+      },
+      "ayni_kaynak_auc": 0.9831439999999999,
+      "farkli_kaynak_auc": 0.9893333333333333,
+      "NOK_karar_OK": {
+        "k": 11,
+        "n": 500,
+        "oran": 0.022,
+        "ga95": [
+          0.012327880167145882,
+          0.03896125514839774
+        ]
+      },
+      "NOK_karar_NOK": {
+        "k": 400,
+        "n": 500,
+        "oran": 0.8,
+        "ga95": [
+          0.7627101702740526,
+          0.8327150586074054
+        ]
+      },
+      "NOK_karar_NEU": {
+        "k": 288,
+        "n": 360,
+        "oran": 0.8,
+        "ga95": [
+          0.7556088848070562,
+          0.8380560507033418
+        ]
+      },
+      "sinif": {
+        "1": {
+          "k": 50,
+          "n": 69
+        },
+        "2": {
+          "k": 4,
+          "n": 5
+        },
+        "3": {
+          "k": 315,
+          "n": 385
+        },
+        "4": {
+          "k": 31,
+          "n": 41
+        }
+      }
+    }
+  },
+  "ozellik_auc": {
+    "parlaklık": {
+      "NEU-Severstal_OK": 0.7518055555555555,
+      "Severstal_NOK-OK": 0.53634
+    },
+    "kontrast": {
+      "NEU-Severstal_OK": 0.6951888888888889,
+      "Severstal_NOK-OK": 0.554884
+    },
+    "keskinlik": {
+      "NEU-Severstal_OK": 0.5793277777777778,
+      "Severstal_NOK-OK": 0.553796
+    }
+  }
+}

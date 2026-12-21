@@ -1,0 +1,39 @@
+{
+  "scenario": "S3_speed",
+  "measured_at": "2026-12-10T15:06:57",
+  "model": "neu_v8n_640@640",
+  "weights": "C:\\Users\\emin_\\OneDrive\\Desktop\\GrupProjesi\\VisQC\\models\\neu_v8n_640.pt",
+  "imgsz": 640,
+  "device": "cpu",
+  "source": "C:/Users/emin_/AppData/Local/Temp/claude/s/084748776665/scratchpad/frames720",
+  "frame_resolution": "1280x720",
+  "duration_s": 60.0,
+  "frames": 1497,
+  "fps_mean": 24.94,
+  "infer_ms": {
+    "mean": 34.28,
+    "p50": 34.18,
+    "p95": 38.29,
+    "max": 115.46
+  },
+  "end_to_end_ms": {
+    "mean": 40.08,
+    "p50": 39.78,
+    "p95": 45.63,
+    "max": 121.55
+  },
+  "target_fps_cpu": 10.0,
+  "pass": true,
+  "system": {
+    "os": "Windows 11 (10.0.26300)",
+    "python": "3.12.16",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "logical_cores": 20,
+    "device": "cpu",
+    "cuda_visible_devices": "",
+    "torch": "2.14.1+cu126",
+    "torch_threads": 8,
+    "cuda_available": true,
+    "ultralytics": "8.4.230"
+  }
+}

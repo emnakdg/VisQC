@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visqc"
+version = "0.1.0"
+description = "VisQC - Derin öğrenme tabanlı düşük maliyetli görsel yüzey hatası tespit ve kalite kontrol sistemi"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "ultralytics>=8.3",
+    "opencv-python>=4.9",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyyaml>=6.0",
+    "streamlit>=1.40",
+    "py-cpuinfo>=9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+packages = ["visqc"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

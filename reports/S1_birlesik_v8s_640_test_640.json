@@ -1,0 +1,71 @@
+{
+  "scenario": "S1_dataset_test",
+  "evaluated_at": "2026-12-17T00:10:14",
+  "weights": "C:\\Users\\emin_\\OneDrive\\Desktop\\GrupProjesi\\VisQC\\models\\birlesik_v8s_640.pt",
+  "split": "test",
+  "imgsz": 640,
+  "map50": 0.7628,
+  "map50_95": 0.4365,
+  "precision_mean": 0.7542,
+  "recall_mean": 0.6798,
+  "target_map50": 0.7,
+  "pass": true,
+  "per_class": {
+    "crazing": {
+      "tr": "Çatlak ağı",
+      "precision": 0.66,
+      "recall": 0.2937,
+      "ap50": 0.4369,
+      "ap50_95": 0.1726
+    },
+    "inclusion": {
+      "tr": "Kalıntı",
+      "precision": 0.7484,
+      "recall": 0.7387,
+      "ap50": 0.8199,
+      "ap50_95": 0.4314
+    },
+    "patches": {
+      "tr": "Yama",
+      "precision": 0.8218,
+      "recall": 0.8656,
+      "ap50": 0.9101,
+      "ap50_95": 0.6262
+    },
+    "pitted_surface": {
+      "tr": "Oyuklu yüzey",
+      "precision": 0.9401,
+      "recall": 0.6932,
+      "ap50": 0.8621,
+      "ap50_95": 0.5341
+    },
+    "rolled-in_scale": {
+      "tr": "Haddeleme izi",
+      "precision": 0.6182,
+      "recall": 0.5373,
+      "ap50": 0.602,
+      "ap50_95": 0.2854
+    },
+    "scratches": {
+      "tr": "Çizik",
+      "precision": 0.7367,
+      "recall": 0.9505,
+      "ap50": 0.9457,
+      "ap50_95": 0.5693
+    }
+  },
+  "plots_dir": "C:\\Users\\emin_\\OneDrive\\Desktop\\GrupProjesi\\VisQC\\runs\\eval\\birlesik_v8s_640_test_640",
+  "system": {
+    "os": "Windows 11 (10.0.26300)",
+    "python": "3.12.16",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "logical_cores": 20,
+    "device": "0",
+    "cuda_visible_devices": null,
+    "torch": "2.14.1+cu126",
+    "torch_threads": 1,
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "ultralytics": "8.4.230"
+  }
+}

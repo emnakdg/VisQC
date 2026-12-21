@@ -1,0 +1,51 @@
+path,part_id,lighting,resolution,label,pred,max_conf,defects,latency_ms
+images/S2-NOK-01.png,S2-NOK-01,dijital_S2,native(200x200),NOK,OK,0.0,{},4879.56
+images/S2-OK-01.png,S2-OK-01,dijital_S2,native(256x256),OK,OK,0.0,{},7.53
+images/S2-OK-02.png,S2-OK-02,dijital_S2,native(256x256),OK,OK,0.0,{},11.05
+images/S2-NOK-02.png,S2-NOK-02,dijital_S2,native(200x200),NOK,NOK,0.8548,"{""patches"": 0.8548}",7.82
+images/S2-OK-03.png,S2-OK-03,dijital_S2,native(256x256),OK,OK,0.0,{},11.11
+images/S2-NOK-03.png,S2-NOK-03,dijital_S2,native(200x200),NOK,OK,0.0,{},10.81
+images/S2-NOK-04.png,S2-NOK-04,dijital_S2,native(200x200),NOK,NOK,0.6906,"{""inclusion"": 0.6906}",14.25
+images/S2-NOK-05.png,S2-NOK-05,dijital_S2,native(200x200),NOK,OK,0.0,{},9.95
+images/S2-OK-04.png,S2-OK-04,dijital_S2,native(256x256),OK,OK,0.0,{},8.26
+images/S2-NOK-06.png,S2-NOK-06,dijital_S2,native(200x200),NOK,NOK,0.8505,"{""pitted_surface"": 0.8505}",9.07
+images/S2-NOK-07.png,S2-NOK-07,dijital_S2,native(200x200),NOK,NOK,0.8662,"{""patches"": 0.8662}",11.1
+images/S2-NOK-08.png,S2-NOK-08,dijital_S2,native(200x200),NOK,OK,0.0,{},10.63
+images/S2-OK-05.png,S2-OK-05,dijital_S2,native(256x256),OK,NOK,0.6031,"{""inclusion"": 0.6031}",12.25
+images/S2-OK-06.png,S2-OK-06,dijital_S2,native(256x256),OK,OK,0.0,{},9.59
+images/S2-OK-07.png,S2-OK-07,dijital_S2,native(256x256),OK,OK,0.0,{},13.52
+images/S2-OK-08.png,S2-OK-08,dijital_S2,native(256x256),OK,OK,0.0,{},7.38
+images/S2-NOK-09.png,S2-NOK-09,dijital_S2,native(200x200),NOK,NOK,0.7683,"{""patches"": 0.7683}",11.45
+images/S2-OK-09.png,S2-OK-09,dijital_S2,native(256x256),OK,OK,0.0,{},7.65
+images/S2-OK-10.png,S2-OK-10,dijital_S2,native(256x256),OK,OK,0.0,{},7.17
+images/S2-NOK-10.png,S2-NOK-10,dijital_S2,native(200x200),NOK,NOK,0.6125,"{""crazing"": 0.6125}",9.73
+images/S2-NOK-11.png,S2-NOK-11,dijital_S2,native(200x200),NOK,NOK,0.8276,"{""pitted_surface"": 0.8276}",12.62
+images/S2-OK-11.png,S2-OK-11,dijital_S2,native(256x256),OK,OK,0.0,{},15.71
+images/S2-NOK-12.png,S2-NOK-12,dijital_S2,native(200x200),NOK,NOK,0.8009,"{""scratches"": 0.8009}",18.82
+images/S2-OK-12.png,S2-OK-12,dijital_S2,native(256x256),OK,OK,0.0,{},9.79
+images/S2-NOK-13.png,S2-NOK-13,dijital_S2,native(200x200),NOK,NOK,0.6974,"{""scratches"": 0.6974}",18.4
+images/S2-NOK-14.png,S2-NOK-14,dijital_S2,native(200x200),NOK,NOK,0.5109,"{""crazing"": 0.5109}",20.69
+images/S2-NOK-15.png,S2-NOK-15,dijital_S2,native(200x200),NOK,NOK,0.8991,"{""inclusion"": 0.8991}",13.99
+images/S2-OK-13.png,S2-OK-13,dijital_S2,native(256x256),OK,OK,0.0,{},9.99
+images/S2-OK-14.png,S2-OK-14,dijital_S2,native(256x256),OK,OK,0.0,{},9.21
+images/S2-OK-15.png,S2-OK-15,dijital_S2,native(256x256),OK,OK,0.0,{},7.23
+images/S5-NOK-01.png,S5-NOK-01,dijital_S5,native(200x200),NOK,NOK,0.7724,"{""rolled-in_scale"": 0.7724}",11.56
+images/S5-NOK-02.png,S5-NOK-02,dijital_S5,native(200x200),NOK,OK,0.0,{},6.89
+images/S5-OK-01.png,S5-OK-01,dijital_S5,native(256x256),OK,OK,0.0,{},8.48
+images/S5-NOK-03.png,S5-NOK-03,dijital_S5,native(200x200),NOK,NOK,0.9005,"{""inclusion"": 0.9005}",11.79
+images/S5-OK-02.png,S5-OK-02,dijital_S5,native(256x256),OK,OK,0.0,{},9.53
+images/S5-OK-03.png,S5-OK-03,dijital_S5,native(256x256),OK,OK,0.0,{},7.55
+images/S5-OK-04.png,S5-OK-04,dijital_S5,native(256x256),OK,OK,0.0,{},6.87
+images/S5-OK-05.png,S5-OK-05,dijital_S5,native(256x256),OK,OK,0.0,{},6.99
+images/S5-OK-06.png,S5-OK-06,dijital_S5,native(256x256),OK,OK,0.0,{},8.52
+images/S5-NOK-04.png,S5-NOK-04,dijital_S5,native(200x200),NOK,NOK,0.761,"{""scratches"": 0.761}",8.46
+images/S5-NOK-05.png,S5-NOK-05,dijital_S5,native(200x200),NOK,NOK,0.8261,"{""pitted_surface"": 0.8261}",10.98
+images/S5-NOK-06.png,S5-NOK-06,dijital_S5,native(200x200),NOK,NOK,0.5239,"{""rolled-in_scale"": 0.5239}",10.1
+images/S5-OK-07.png,S5-OK-07,dijital_S5,native(256x256),OK,OK,0.0,{},12.23
+images/S5-NOK-07.png,S5-NOK-07,dijital_S5,native(200x200),NOK,NOK,0.6899,"{""scratches"": 0.6899}",13.01
+images/S5-OK-08.png,S5-OK-08,dijital_S5,native(256x256),OK,OK,0.0,{},8.52
+images/S5-NOK-08.png,S5-NOK-08,dijital_S5,native(200x200),NOK,NOK,0.776,"{""inclusion"": 0.776}",7.72
+images/S5-NOK-09.png,S5-NOK-09,dijital_S5,native(200x200),NOK,NOK,0.8387,"{""pitted_surface"": 0.8387}",7.86
+images/S5-OK-09.png,S5-OK-09,dijital_S5,native(256x256),OK,NOK,0.7576,"{""inclusion"": 0.7576}",15.2
+images/S5-OK-10.png,S5-OK-10,dijital_S5,native(256x256),OK,OK,0.0,{},14.83
+images/S5-NOK-10.png,S5-NOK-10,dijital_S5,native(200x200),NOK,NOK,0.8867,"{""patches"": 0.8867}",16.22

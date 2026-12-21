@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# Büyük / üretilen veriler: data/ altında yalnızca çekim manifestleri izlenir
+data/*
+!data/real/
+data/real/*
+!data/real/manifest.csv
+!data/kalibrasyon/
+data/kalibrasyon/*
+!data/kalibrasyon/manifest.csv
+runs/
+# Modeller: yalnızca canlı sistemin kullandığı model depoda (~22 MB)
+models/*.pt
+!models/birlesik_v8s_640.pt
+yolov8*.pt
+yolo11*.pt
+
+# Raporlar izlenir; ham ölçüm CSV'leri büyük olabilir
+reports/**/*_frames.csv

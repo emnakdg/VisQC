@@ -1,0 +1,47 @@
+# VisQC varsayılan ayarları. Komutlara --config ile başka bir dosya verilebilir.
+
+camera:
+  source: 1          # 1 = telefon (Windows "Mobil cihazlar" bağlı kamerası), 0 = dizüstü kamerası;
+                     # video dosyası ya da görüntü klasörü de olabilir
+  width: 1280
+  height: 720
+  # Kırpma [x, y, genişlik, yükseklik]: telefon dikey görüntüyü 1280x720 içinde gönderiyor,
+  # görüntü 386-893. sütunlarda; iki yandaki siyah şeritler atılır (19.12.2026). Yoksa: null
+  crop: [388, 0, 504, 720]
+
+model:
+  weights: models/birlesik_v8s_640.pt
+  imgsz: 640
+  device: cpu        # "cpu" ya da GPU için 0
+  conf: 0.15         # modelin kutu üretme eşiği (decision.defect_conf'tan küçük olmalı)
+  iou: 0.5
+
+preprocess:
+  # Basılı kart + kamera ile model arasındaki farkı azaltır (bkz. visqc/preprocess.py).
+  # Değerler yalnızca deneme (kalibrasyon) kartlarında seçilir; asıl kartlarda değiştirilmez.
+  enabled: true
+  card_crop: true         # kartın görüntü bölümünü bul ve yalnızca onu modele ver (etiket ve fon dışarıda)
+  dark_ratio: 0.8         # fon parlaklığının bu oranından koyu pikseller kart sayılır
+  margin: 0.03            # bulunan kart dikdörtgeni her kenardan bu oranda içeri daraltılır
+  min_area_ratio: 0.08    # kart en az karenin bu oranı kadar olmalı; yoksa tüm kare kullanılır
+  gray: true              # gri tona çevir (eğitim verisi gri)
+  blur_sigma: 1.0         # Gauss yumuşatma (piksel); yazıcı nokta desenini bastırır. GEÇİCİ: 6 deneme karesinde
+                          # en iyisi (5/6); kalibrasyon çekiminden sonra kesinleşecek
+
+decision:
+  defect_conf: 0.21       # doğrulama verisinde seçildi (S8); üzerindeki kutu "hata" sayılır (önceden belirlenir, testte değiştirilmez)
+  frames_per_part: 5      # bir parça için toplanan kare sayısı
+  min_defect_frames: 2    # parça RED için en az kaç karede hata görülmeli
+
+presence:
+  downscale: 160          # parça algılama için küçültülmüş görüntü genişliği
+  diff_threshold: 25      # arka plana göre piksel fark eşiği (0-255)
+  min_changed_ratio: 0.03 # parçanın "var" sayılması için değişen piksel oranı
+  max_motion_ratio: 0.01  # parça durgun sayılırken izin verilen kare-kare hareket
+  stable_frames: 5        # parça ardışık bu kadar karede durgunsa muayene başlar
+  empty_frames: 10        # ardışık bu kadar boş karede parça "çıktı" sayılır
+  bg_learning_rate: 0.02  # boş sahnede arka planın yavaş güncellenmesi
+
+storage:
+  db_path: data/inspections.db
+  image_dir: data/inspection_images

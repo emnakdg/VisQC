@@ -1,0 +1,12 @@
+# PyTorch'u önce ayrı kurun (GPU için CUDA sürümü):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+# Yalnızca CPU olan bilgisayarda:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+ultralytics>=8.3
+opencv-python>=4.9
+numpy>=1.26
+pandas>=2.2
+pyyaml>=6.0
+streamlit>=1.40
+py-cpuinfo>=9.0
+pytest>=8.0

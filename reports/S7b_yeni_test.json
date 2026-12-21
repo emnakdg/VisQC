@@ -1,0 +1,136 @@
+{
+  "scenario": "S7b_yeni_test",
+  "seed": 1217,
+  "n_per_label": 500,
+  "excluded_used": 4450,
+  "excluded_near_dup": 911,
+  "val_n": {
+    "ok": 200,
+    "neu": 180,
+    "sev": 200
+  },
+  "models": {
+    "birlesik_v8s_640": {
+      "dogrulamada_secilen_esik": 0.21,
+      "dogrulama_dengeli_dogruluk": 0.932361,
+      "auc": 0.9771340000000001,
+      "esik_0.50": {
+        "n": 1000,
+        "n_nok": 500,
+        "n_ok": 500,
+        "tp": 387,
+        "fn_yanlis_kabul": 113,
+        "fp_yanlis_ret": 13,
+        "tn": 487,
+        "accuracy": 0.874,
+        "precision": 0.9675,
+        "recall": 0.774,
+        "f1": 0.86,
+        "miss_rate": 0.226,
+        "false_reject_rate": 0.026,
+        "accuracy_ga95": [
+          0.8519900644290521,
+          0.8931474154283279
+        ],
+        "neu_test_RED": "288/360",
+        "neu_test_RED_sinif": {
+          "crazing": 14,
+          "inclusion": 60,
+          "patches": 60,
+          "pitted_surface": 52,
+          "rolled-in_scale": 42,
+          "scratches": 60
+        }
+      },
+      "secilen_esik": {
+        "n": 1000,
+        "n_nok": 500,
+        "n_ok": 500,
+        "tp": 473,
+        "fn_yanlis_kabul": 27,
+        "fp_yanlis_ret": 44,
+        "tn": 456,
+        "accuracy": 0.929,
+        "precision": 0.9149,
+        "recall": 0.946,
+        "f1": 0.9302,
+        "miss_rate": 0.054,
+        "false_reject_rate": 0.088,
+        "accuracy_ga95": [
+          0.9113859810064908,
+          0.9433305400063863
+        ],
+        "neu_test_RED": "355/360",
+        "neu_test_RED_sinif": {
+          "crazing": 57,
+          "inclusion": 60,
+          "patches": 60,
+          "pitted_surface": 59,
+          "rolled-in_scale": 59,
+          "scratches": 60
+        }
+      }
+    },
+    "neu_v8s_640": {
+      "dogrulamada_secilen_esik": 0.43,
+      "dogrulama_dengeli_dogruluk": 0.6825,
+      "auc": 0.59642,
+      "esik_0.50": {
+        "n": 1000,
+        "n_nok": 500,
+        "n_ok": 500,
+        "tp": 244,
+        "fn_yanlis_kabul": 256,
+        "fp_yanlis_ret": 195,
+        "tn": 305,
+        "accuracy": 0.549,
+        "precision": 0.5558,
+        "recall": 0.488,
+        "f1": 0.5197,
+        "miss_rate": 0.512,
+        "false_reject_rate": 0.39,
+        "accuracy_ga95": [
+          0.5180298338358857,
+          0.5795951301026481
+        ],
+        "neu_test_RED": "327/360",
+        "neu_test_RED_sinif": {
+          "crazing": 37,
+          "inclusion": 60,
+          "patches": 60,
+          "pitted_surface": 55,
+          "rolled-in_scale": 55,
+          "scratches": 60
+        }
+      },
+      "secilen_esik": {
+        "n": 1000,
+        "n_nok": 500,
+        "n_ok": 500,
+        "tp": 290,
+        "fn_yanlis_kabul": 210,
+        "fp_yanlis_ret": 215,
+        "tn": 285,
+        "accuracy": 0.575,
+        "precision": 0.5743,
+        "recall": 0.58,
+        "f1": 0.5771,
+        "miss_rate": 0.42,
+        "false_reject_rate": 0.43,
+        "accuracy_ga95": [
+          0.5441306229679282,
+          0.6052953422441132
+        ],
+        "neu_test_RED": "341/360",
+        "neu_test_RED_sinif": {
+          "crazing": 46,
+          "inclusion": 60,
+          "patches": 60,
+          "pitted_surface": 58,
+          "rolled-in_scale": 57,
+          "scratches": 60
+        }
+      }
+    }
+  }
+}

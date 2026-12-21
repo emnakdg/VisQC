@@ -1,0 +1,59 @@
+# VisQC — İlerleme durumu (19.12.2026)
+
+Teslim: **30.12.2026** · 16.12 ilerleme maili gönderildi, hocanın ek istekleri aşağıda.
+
+## Tamamlananlar
+
+| Konu | Sonuç | Dosya |
+|---|---|---|
+| Yazılım iskeleti | Kamera → YOLOv8 → 5 karelik parça kararı → SQLite (muayene kimliği) → Streamlit paneli; 44 otomatik test geçiyor | `visqc/`, `app/`, `tests/` |
+| Veri ayrımı + sızıntı kontrolü | NEU-DET sınıf başına 210/30/60; bölümler arası kopya yok. dHash'in sahte kopya bulgusu ve düzeltmesi belgelendi | `docs/veri_ayrim_protokolu.md` |
+| Ölçüm senaryoları | S1–S6 ve 3 aydınlatma koşulu (L1_led, L2_oda, L3_los) tanımlı | `docs/olcum_senaryolari.md` |
+| Model eğitimi | YOLOv8n, YOLOv8s (NEU-DET) ve birleşik YOLOv8s (NEU-DET + Severstal); **canlı sistemde birleşik model, eşik 0,21** | `models/`, `reports/S8_birlesik_model.md` |
+| S1 — Test bölümü | Birleşik model: mAP@0.5 **0,763** (hedef ≥ 0,70 ✅), mAP@0.5:0.95 0,436; en zayıf sınıflar çatlak ağı (0,44) ve haddeleme izi (0,60) | `reports/S1_birlesik_v8s_640_test_640.md` |
+| S7b — Yeni Severstal testi | Birleşik model: doğruluk **0,929** (hedef ≥ 0,90 ✅; aynı veri setinden, gerçek kamera değil) | `reports/S8_birlesik_model.md` |
+| S3 — Resmi CPU hızı | Birleşik model, **telefon kamerası** (1280×720, kırpılmış kare 504×720), GPU gizli (`cuda_available: false`), 5 dk: **13,3 FPS** (hedef ≥ 10 ✅), dakika bazında 13,2–13,3; çıkarım ort. 75,4 ms, p95 81,8 ms | `reports/S3_speed_cpu_birlesik_v8s_640_640_20261219_163530.json` |
+| S3 — Önceki CPU ölçümü (dizüstü kamerası) | 17.12: 12,2 FPS, 1280×720. Not: GPU gizleme Windows'ta çalışmıyordu (`CUDA_VISIBLE_DEVICES=""`), kayıtta `cuda_available: true`; çıkarım yine CPU'daydı (cihaz `cpu`, ~82 ms). 19.12'de `-1` ile düzeltildi ve testi eklendi | `reports/S3_speed_cpu_birlesik_v8s_640_640_20261217_002146.json` |
+| İlk kalibrasyon denemesi (6 eski kart) | Ön işleme olmadan 6/6 KABUL: hatalıların hiçbiri bulunmadı, ama aynı kartların dijital halleri doğru. Neden baskı nokta deseni + telefon keskinleştirmesi. Kart kırpma + gri + yumuşatma eklendi; σ taramasında sonuç kararsız (3–5/6), geçici σ = 1,0. Daha çok kalibrasyon karesi gerekli | `visqc/preprocess.py`, `docs/veri_ayrim_protokolu.md` |
+| Kamera düzeneği | Telefon arka kamerası (Windows "Mobil cihazlar"), kartın 20–25 cm üstünde, gri fon; dikey görüntünün siyah şeritleri `camera.crop` ile kırpılıyor | `configs/default.yaml`, `docs/olcum_senaryolari.md` |
+| S3 — GPU hızı (ön) | v8n, RTX 4060: 92,7 FPS (diskteki karelerle, 30 sn) | `reports/S3_speed_gpu0_…` |
+| Darboğaz analizi | DirectShow kamerayı 10 FPS'e sınırlıyordu → MSMF + ayrı okuma iş parçacığı | `reports/S6_model_karsilastirma.md` |
+| S6 — Model karşılaştırması | v8n ↔ v8s (doğruluk, hata türleri, CPU hızı) | `reports/S6_model_karsilastirma.md` |
+| Baskı kartları | 50 kart: S2 için 15+15, S5 için 10+10. Hatalı kartlar NEU **test** bölümünden, sağlamlar Severstal'den (30 aday gözle elendi, gerekçeli). 16.12'de yenilendi ve 19.12'de kalın kâğıda basıldı; eski setin yalnızca 1. sayfası kurulum denemesi için basıldı (arkası "D") | `print_cards/kartlar.pdf`, `kart_listesi.csv`, `ok_eleme.csv` |
+| Eski kartlarla dijital ön kontrol (bağımsız test değil) | v8s: doğruluk **0,92**, kaçırılan hatalı kart 0, yanlış ret 4 (v8n: 0,86) | `reports/S2dijital_parts_neu_v8s_640_…md` |
+
+## Hocanın ilerleme maili sonrası istekleri (final teslimine kadar)
+
+| İstek | Nasıl karşılanacak | Durum |
+|---|---|---|
+| Kâğıt baskı sınırlılığını raporda yaz | Sınırlılıklar bölümü | Rapor yazımında |
+| Mümkünse birkaç gerçek metal numuneyle karşılaştırmalı deney (hoca AKİTEK imkânlarını önerdi) | Aynı sacdan sağlam + hatalı numune, kartlarla aynı ışık koşulları | Hocayla görüşülecek |
+| Sağlam/hatalı görüntülerin farklı veri setinden gelmesinin etkisini tartış | Ek deney: sağlam ve hatalı görüntülerin ikisi de Severstal'den | Ölçüldü: eski model 0,58; Severstal eklenerek eğitilen model yeni testte 0,93 (`reports/S8_birlesik_model.md`); metal deneyi bekliyor |
+| Model seçiminde kullanılmamış bağımsız veriyle doğrulama | Aynı Severstal deneyi + gerçek metal numuneler | Ölçüldü: eski model 0,58; Severstal eklenerek eğitilen model yeni testte 0,93 (`reports/S8_birlesik_model.md`); metal deneyi bekliyor |
+| Çatlak (crazing) başarımının düşük olma nedenleri | Kaçırma/yanlış tespit, kutu boyutu ve kontrast analizi, örnek görseller | Yapıldı: `reports/S7_bagimsiz_dogrulama_ve_hata_analizi.md` |
+| Aydınlatmayı mümkünse lux ile ölç, çözünürlükle birlikte karşılaştır | Her koşulda kart konumunda lux ölçümü; lux × çözünürlük tablosu | Çekimde |
+| Deney sonuçları, hata analizi ve görsel kanıtlar raporda olsun | Tablolar, karışıklık matrisi, örnek doğru/yanlış görüntüler | Rapor yazımında |
+
+## Kalan işler
+
+### Emin — fiziksel (öncelikli, 16.12'den önce)
+1. `print_cards/kartlar.pdf` bastır: %100 ölçek, A4, siyah-beyaz, mat (normal) kâğıt. Kes, kartona yapıştır.
+2. **S2 çekimi:** 30 S2 kartını (15 sağlam + 15 hatalı) 3 ışıkta çek. 16.12 için en az L1 yeterli.
+   `python scripts/capture_images.py --lighting L1_led` (sonra `L2_oda`, `L3_los`)
+3. Çekim bitince haber ver → `evaluate_parts.py` ile ışık × çözünürlük sonuçları çıkarılacak.
+
+### Yazılım / ölçüm (çekimden sonra)
+4. S2 sonuçları: karışıklık matrisi, P/R/F1, yanlış kabul/ret, kaçırma oranı (ışık × çözünürlük kırılımı).
+5. S3 GPU ölçümü: v8s ile kamerayla 5 dk (`python scripts/benchmark.py --device 0 --duration 300`).
+6. S4: canlı uygulamada 100 parça yerleştirme (parça tespiti + tek kayıt doğrulaması).
+7. S5: 20 kartlık (S5 seti) final demo provası, hedef ≥ 17 doğru.
+8. İsteğe bağlı: gerçek metal ek deneyi (10–15 fotoğraf), "veri seti ↔ gerçek ortam farkı" tartışması için.
+
+### Literatür ve panel (Mehmet'ten devralındı — Emin + Claude)
+9. Literatür taraması: **en az 10 IEEE formatlı kaynak** (NEU-DET, YOLO, yüzey hata tespiti, endüstriyel görüntü işleme). Her kaynak gerçek ve erişilebilir olmalı (DOI/bağlantı doğrulanır).
+10. Panel testi ve ekran görüntüleri (Streamlit paneli, örnek muayene kayıtlarıyla).
+
+### Rapor ve teslim (≈ 20–29.12)
+11. Lisans bölümü: NEU-DET (akademik), Severstal (Kaggle yarışma kuralları), Ultralytics YOLOv8 (AGPL-3.0).
+12. Rapor: giriş, literatür, yöntem (veri ayrımı, karar kuralı), deneyler S1–S6, araştırma sorusu cevabı, sınırlılıklar (kâğıt ≠ metal, zayıf sınıflar), sonuç. "Yeni algoritma" iddiası yok.
+13. Demo hazırlığı ve teslim: **30.12.2026**.
