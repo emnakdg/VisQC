@@ -9,8 +9,12 @@ Teslim: **30.12.2026** · 16.12 ilerleme maili gönderildi, hocanın ek istekler
 | Yazılım iskeleti | Kamera → YOLOv8 → 5 karelik parça kararı → SQLite (muayene kimliği) → Streamlit paneli; 44 otomatik test geçiyor | `visqc/`, `app/`, `tests/` |
 | Veri ayrımı + sızıntı kontrolü | NEU-DET sınıf başına 210/30/60; bölümler arası kopya yok. dHash'in sahte kopya bulgusu ve düzeltmesi belgelendi | `docs/veri_ayrim_protokolu.md` |
 | Ölçüm senaryoları | S1–S6 ve 3 aydınlatma koşulu (L1_led, L2_oda, L3_los) tanımlı | `docs/olcum_senaryolari.md` |
-| Model eğitimi | YOLOv8n, YOLOv8s (NEU-DET) ve birleşik YOLOv8s (NEU-DET + Severstal); **canlı sistemde birleşik model, eşik 0,21** | `models/`, `reports/S8_birlesik_model.md` |
-| S1 — Test bölümü | Birleşik model: mAP@0.5 **0,763** (hedef ≥ 0,70 ✅), mAP@0.5:0.95 0,436; en zayıf sınıflar çatlak ağı (0,44) ve haddeleme izi (0,60) | `reports/S1_birlesik_v8s_640_test_640.md` |
+| Model eğitimi | YOLOv8n, YOLOv8s (NEU-DET) ve birleşik YOLOv8s (NEU-DET + Severstal); **canlı sistemde `baski2_v8s_640`, eşik 0,26 (23.12)** | `models/`, `reports/S8_birlesik_model.md` |
+| S1 — Uyarlama öncesi model | Birleşik model: mAP@0.5 **0,763** (hedef ≥ 0,70 ✅), mAP@0.5:0.95 0,436; en zayıf sınıflar çatlak ağı (0,44) ve haddeleme izi (0,60) | `reports/S1_birlesik_v8s_640_test_640.md` |
+| S1 — Test bölümü (canlı model) | `baski2_v8s_640`, giriş 512: mAP@0.5 **0,753** (hedef ≥ 0,70 ✅), mAP@0.5:0.95 0,443; en zayıf çatlak ağı 0,44 ve haddeleme izi 0,60 | `reports/S1_baski2_v8s_640_test_512.md` |
+| Kalibrasyon çekimi | 23.12: 50 D kartı × 2 ışık (gündüz 127-134 lux; yalnızca tavan ışığı 35 lux). Uyarlama öncesi model kartları ayıramadı | `data/kalibrasyon/manifest.csv` |
+| Kameraya uyarlama | Baskı benzetimiyle ek eğitim; ayar kartlarında ≈ %94-95 (iyimser, sonuç değildir). Ayarlar sabitlendi: σ 1,0, giriş 512, eşik 0,26 | `docs/veri_ayrim_protokolu.md` Sürüm 4 |
+| S3 — **yeniden ölçülecek** | Model girişi ve ön işleme değişti; aşağıdaki 13,3 FPS eski ayara aittir. Kayıtlı karelerde CPU süresi ≈ 79 ms (≈ 12 FPS beklenir) | — |
 | S7b — Yeni Severstal testi | Birleşik model: doğruluk **0,929** (hedef ≥ 0,90 ✅; aynı veri setinden, gerçek kamera değil) | `reports/S8_birlesik_model.md` |
 | S3 — Resmi CPU hızı | Birleşik model, **telefon kamerası** (1280×720, kırpılmış kare 504×720), GPU gizli (`cuda_available: false`), 5 dk: **13,3 FPS** (hedef ≥ 10 ✅), dakika bazında 13,2–13,3; çıkarım ort. 75,4 ms, p95 81,8 ms | `reports/S3_speed_cpu_birlesik_v8s_640_640_20261219_163530.json` |
 | S3 — Önceki CPU ölçümü (dizüstü kamerası) | 17.12: 12,2 FPS, 1280×720. Not: GPU gizleme Windows'ta çalışmıyordu (`CUDA_VISIBLE_DEVICES=""`), kayıtta `cuda_available: true`; çıkarım yine CPU'daydı (cihaz `cpu`, ~82 ms). 19.12'de `-1` ile düzeltildi ve testi eklendi | `reports/S3_speed_cpu_birlesik_v8s_640_640_20261217_002146.json` |

@@ -10,8 +10,8 @@ camera:
   crop: [388, 0, 504, 720]
 
 model:
-  weights: models/birlesik_v8s_640.pt
-  imgsz: 640
+  weights: models/baski2_v8s_640.pt
+  imgsz: 512              # kare kart kırpması 640'ta CPU'da 10 FPS'in altında kalıyordu; 512 aynı doğrulukta (23.12)
   device: cpu        # "cpu" ya da GPU için 0
   conf: 0.15         # modelin kutu üretme eşiği (decision.defect_conf'tan küçük olmalı)
   iou: 0.5
@@ -21,15 +21,17 @@ preprocess:
   # Değerler yalnızca deneme (kalibrasyon) kartlarında seçilir; asıl kartlarda değiştirilmez.
   enabled: true
   card_crop: true         # kartın görüntü bölümünü bul ve yalnızca onu modele ver (etiket ve fon dışarıda)
-  dark_ratio: 0.8         # fon parlaklığının bu oranından koyu pikseller kart sayılır
+  diff_ratio: 0.10        # fondan (kenar şeridine uydurulan eğik düzlem) bu oranda farklı pikseller kart sayılır
+  detail_min: 0.02        # tonu fona eşit kartlar için: fon parlaklığına oranla en düşük baskı dokusu
+  detail_factor: 1.6      # ve doku, kenar şeridindeki fon dokusunun en az bu katı olmalı
+  square: true            # kart görüntüsü kare: yükseklik = genişlik (alttaki etiket şeridi dışarıda)
   margin: 0.03            # bulunan kart dikdörtgeni her kenardan bu oranda içeri daraltılır
   min_area_ratio: 0.08    # kart en az karenin bu oranı kadar olmalı; yoksa tüm kare kullanılır
   gray: true              # gri tona çevir (eğitim verisi gri)
-  blur_sigma: 1.0         # Gauss yumuşatma (piksel); yazıcı nokta desenini bastırır. GEÇİCİ: 6 deneme karesinde
-                          # en iyisi (5/6); kalibrasyon çekiminden sonra kesinleşecek
+  blur_sigma: 1.0         # Gauss yumuşatma (piksel); kalibrasyonda seçildi ve sabitlendi (23.12.2026)
 
 decision:
-  defect_conf: 0.21       # doğrulama verisinde seçildi (S8); üzerindeki kutu "hata" sayılır (önceden belirlenir, testte değiştirilmez)
+  defect_conf: 0.26       # kalibrasyonun S5 (ayar) kartlarında seçildi, 23.12.2026; üzerindeki kutu "hata" sayılır
   frames_per_part: 5      # bir parça için toplanan kare sayısı
   min_defect_frames: 2    # parça RED için en az kaç karede hata görülmeli
 

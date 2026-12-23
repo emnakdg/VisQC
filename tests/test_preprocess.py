@@ -58,3 +58,30 @@ def test_shift_and_predict_frame_map_boxes_back():
 def test_from_config_ignores_unknown_keys():
     p = Preprocessor.from_config({"enabled": True, "blur_sigma": 2, "bilinmeyen": 1})
     assert p.enabled and p.blur_sigma == 2
+
+
+def test_find_card_light_card_on_gradient_background():
+    """Fondan açık kart + üstten alta %20 kararan fon (23.12 kalibrasyon çekimindeki durum)."""
+    f = scene(card=215).astype(np.float32)
+    f *= np.linspace(1.0, 0.8, 720)[:, None, None]
+    x, y, w, h = Preprocessor(enabled=True).find_card(np.clip(f, 0, 255).astype(np.uint8))
+    assert 50 <= x <= 70 and 100 <= y <= 120
+    assert x + w <= 450 and y + h <= 500
+
+
+def test_square_off_keeps_full_region():
+    x, y, w, h = Preprocessor(enabled=True, square=False, margin=0).find_card(scene())
+    assert y + h >= 540  # etiket şeridi de bölgede
+
+
+def test_find_card_same_tone_as_background():
+    """Ortalama tonu fona eşit kart, dokusundan bulunur (S2-NOK-11, tavan ışığı)."""
+    x, y, w, h = Preprocessor(enabled=True).find_card(scene(card=150))
+    assert 45 <= x <= 75 and 90 <= y <= 125 and 350 <= w <= 415
+
+
+def test_find_card_ignores_corner_shadow():
+    f = scene()
+    f[640:, 260:] = 90  # telefonun fona düşen gölgesi
+    x, y, w, h = Preprocessor(enabled=True).find_card(f)
+    assert 45 <= x <= 75 and 90 <= y <= 125 and y + h <= 510

@@ -23,7 +23,7 @@ tespit başarımını ne ölçüde etkiler?* (S2'de yanıtlanır.)
 - **Veri:** NEU-DET test bölümü (%20, ≈360 görüntü), veri ayrım protokolüne göre sızıntısız.
 - **Yöntem:** Her model test bölümünde **bir kez** değerlendirilir.
 - **Ölçütler:** mAP@0.5, mAP@0.5:0.95, sınıf bazında kesinlik/duyarlılık/AP, karışıklık matrisi.
-- **Komut:** `python scripts/evaluate_dataset.py --weights models/birlesik_v8s_640.pt --data data/neu_severstal/data.yaml`
+- **Komut:** `python scripts/evaluate_dataset.py --weights models/baski2_v8s_640.pt --data data/neu_severstal/data.yaml --imgsz 512`
 - **Çıktı:** `reports/S1_*.md/json`, `runs/eval/<ad>/confusion_matrix.png`
 
 ## S2 — Gerçek görüntülerde parça bazlı KABUL/RED
@@ -45,14 +45,14 @@ tespit başarımını ne ölçüde etkiler?* (S2'de yanıtlanır.)
   `camera.crop` ile atılır; kullanılan kare **504×720**. Dizüstü kamerası yakın netleme yapamadığı ve
   düzenek sabitlenemediği için bırakıldı.
 - **Çözünürlük:** Özgün (504×720) ve yarıya küçültülmüş (252×360) karşılaştırılır.
-- **Karar eşiği:** `defect_conf = 0,21` (önceden sabit), tek görüntü = tek parça.
+- **Karar eşiği:** `defect_conf = 0,26` (önceden sabit), tek görüntü = tek parça.
 - **Ölçütler (pozitif sınıf = NOK):** karışıklık matrisi, doğruluk, kesinlik, duyarlılık, F1,
   **yanlış kabul** (hatalı parça KABUL), **yanlış ret** (sağlam parça RED), **kaçırma oranı** = yanlış kabul / hatalı parça sayısı.
 - **Komutlar:**
   ```
   python scripts/capture_images.py --lighting L1_led   # her koşul için tekrarlanır
   python scripts/check_leakage.py --extra data/real
-  python scripts/evaluate_parts.py --weights models/birlesik_v8s_640.pt --resolutions native,252x360
+  python scripts/evaluate_parts.py --weights models/baski2_v8s_640.pt --resolutions native,252x360
   ```
 - **Çıktı:** `reports/S2_parts_*.md/json`, tahmin listesi `*_predictions.csv`. Aydınlatma × çözünürlük
   tablosu araştırma sorusunun yanıtıdır; veri seti (S1) ile gerçek ortam (S2) arasındaki fark tartışmada yorumlanır.

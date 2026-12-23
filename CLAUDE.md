@@ -22,8 +22,8 @@ kamera (telefon) → kırpma → kart bulma + gri + yumuşatma → YOLOv8 → 5 
 
 | Ölçüt | Hedef | Durum |
 |---|---|---|
-| Test bölümünde mAP@0.5 (mAP@0.5:0.95 ayrıca) | ≥ 0,70 | 0,763 / 0,436 ✅ |
-| CPU'da, GPU gizli, kamerayla 5 dk | ≥ 10 FPS | 13,3 FPS ✅ (telefon kamerası) |
+| Test bölümünde mAP@0.5 (mAP@0.5:0.95 ayrıca) | ≥ 0,70 | 0,753 / 0,443 ✅ |
+| CPU'da, GPU gizli, kamerayla 5 dk | ≥ 10 FPS | Eski ayarla 13,3 FPS; yeni ayarla **yeniden ölçülecek** |
 | Bağımsız OK/NOK parça testi doğruluğu | ≥ %90 | Dijital: 0,929; **kamerayla henüz ölçülmedi** |
 | Gerçek/temsilî kamera görüntüsü, 3 ışık koşulu | ≥ 30 görüntü | Çekilmedi |
 | 100 parça yerleştirmede 100 tekil kayıt (S4) | 100/100 | Yapılmadı |
@@ -33,18 +33,16 @@ kamera (telefon) → kırpma → kart bulma + gri + yumuşatma → YOLOv8 → 5 
 Hocanın ara kontrolden sonraki ek istekleri (kâğıt ↔ metal sınırlılığı, lux ölçümü, çatlak analizi,
 farklı veri seti etkisi, mümkünse gerçek metal deneyi) `docs/ilerleme_durumu.md` tablosunda takip edilir.
 
-## Şu anki durum (21.12.2026)
+## Şu anki durum (23.12.2026)
 
-1. Model: `models/birlesik_v8s_640.pt` (YOLOv8s, NEU-DET + Severstal), karar eşiği `decision.defect_conf = 0,21`.
+1. Model: `models/baski2_v8s_640.pt` (YOLOv8s; NEU-DET + Severstal, ardından baskı benzetimiyle ek eğitim).
+   Giriş 512, `blur_sigma` 1,0, `decision.defect_conf` 0,26. **Bu ayarlar sabittir.**
 2. Kamera: telefon, Windows "Mobil cihazlar" ile bağlı (`camera.source: 1`). Telefon kartın 20–25 cm üstünde,
-   gri fon üzerinde aşağı bakar. Görüntü dikey geldiği için `camera.crop` iki yandaki siyah şeritleri atar (kare 504×720).
-3. Sorun: 6 kalibrasyon kartıyla ilk denemede model hepsine KABUL verdi. Aynı kartların dijital hallerinde
-   hatalıları buluyor; neden yazıcının nokta deseni ve telefonun keskinleştirmesi. Bu yüzden `preprocess`
-   eklendi (kart bölgesini bul, gri ton, Gauss yumuşatma). `blur_sigma: 1.0` **geçicidir**.
-4. **Sıradaki adım:** 50 kalibrasyon ("D") kartı L2_oda ve L3_los ışıklarında `data/kalibrasyon/` altına çekilecek,
-   `blur_sigma` bu çekimde seçilip sabitlenecek. Tutmazsa B planı: eski kartların fotoğraflarıyla kısa ek eğitim
-   (asıl kartlar çekilmeden önce yapılmak şartıyla).
-5. Sonra: asıl 30 S2 kartı × 3 ışık (lux ölçümüyle), S4, S5, GPU ölçümü, isteğe bağlı gerçek metal deneyi, rapor.
+   gri fon üzerinde aşağı bakar. `camera.crop` iki yandaki siyah şeritleri atar (kare 504×720).
+3. Neden ek eğitim: önceki model (`birlesik_v8s_640`) basılı kartın kamera görüntüsünde hatalıyı sağlamdan ayıramadı;
+   ön işleme bunu düzeltmedi (ayrıntı: protokol, Sürüm 4).
+4. **Sıradaki adım:** CPU hızının kamerayla 5 dk yeniden ölçülmesi, sonra asıl 30 S2 kartı × 3 ışık (lux ölçümüyle).
+5. Sonra: S4, S5, GPU ölçümü, gerçek sac denemesi (modelin sınırını göstermek için), rapor.
 
 ## Bozulmaması gereken kurallar
 
@@ -81,7 +79,7 @@ Kod: `visqc/` çekirdek (camera, preprocess, detector, decision, presence, stora
 Ortam: Python 3.12, sanal ortam OneDrive dışında. Komutlar `VisQC` klasöründe çalıştırılır.
 
 ```powershell
-pytest                                                         # 44 test
+pytest                                                         # 48 test
 python app/live_inspection.py --manual --lighting DENEME       # canlı muayene, BOŞLUK ile muayene, q çıkış
 python scripts/capture_images.py --out data/kalibrasyon --lighting L2_oda --part-prefix D --note "lux=..."
 python scripts/evaluate_parts.py --manifest data/real/manifest.csv --resolutions native,252x360

@@ -23,7 +23,7 @@ kamera ─► ön işleme ─► YOLOv8 ─► güven eşiği + parça bazlı ka
 | `print_cards_on_kontrol/` | Eski set: yalnızca kurulum ve ön işleme kalibrasyonu ("D" kartları) |
 | `tests/` | Otomatik testler (`pytest`) |
 | `reports/` | Betiklerin ürettiği ölçüm raporları (JSON + Markdown) — rapora buradan aktarılır |
-| `models/` | Depoda yalnızca canlı model `birlesik_v8s_640.pt`; diğer modeller ve `data/`, `runs/` git'e girmez |
+| `models/` | Depoda canlı model `baski2_v8s_640.pt` ve uyarlama öncesi `birlesik_v8s_640.pt`; diğer modeller ve `data/`, `runs/` git'e girmez |
 
 ## Kurulum
 
@@ -41,7 +41,7 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
 
 pip install -r requirements.txt
 pip install -e .
-pytest              # 44 test geçmeli
+pytest              # 48 test geçmeli
 ```
 
 **Veri seti olmadan hızlı deneme:** Depodaki canlı model ve ayarlarla doğrudan çalışır.
@@ -91,7 +91,7 @@ python scripts/benchmark.py --device 0   --duration 300
 
 # S2 — gerçek görüntü çekimi (her aydınlatma koşulu için) ve parça bazlı değerlendirme
 python scripts/capture_images.py --lighting L1_led
-python scripts/evaluate_parts.py --weights models/birlesik_v8s_640.pt --resolutions native,252x360
+python scripts/evaluate_parts.py --weights models/baski2_v8s_640.pt --resolutions native,252x360
 ```
 
 Gerçek test görüntülerinin eğitim verisine karışmadığını denetlemek için:
@@ -111,7 +111,7 @@ Kamera yoksa: `python app/live_inspection.py --manual --source data/neu_det_yolo
 
 1. `presence.py` arka plan farkıyla kamera alanına parça girdiğini ve durduğunu algılar.
 2. Parça durunca `frames_per_part` (5) kare toplanır; her karede YOLO çalışır.
-3. En az `min_defect_frames` (2) karede `defect_conf` (0,21) üzerinde hata varsa **RED**, yoksa **KABUL**.
+3. En az `min_defect_frames` (2) karede `defect_conf` (0,26) üzerinde hata varsa **RED**, yoksa **KABUL**.
 4. Parça başına **tek** kayıt yazılır (`P20261208-0001` biçiminde kimlik) ve en güçlü hatanın göründüğü kare saklanır.
 5. Parça alandan çıkana kadar yeni muayene başlamaz; böylece bekleyen parça ikinci kez sayılmaz.
 

@@ -1,0 +1,24 @@
+{
+  "name": "baski_v8s_640_uzun",
+  "trained_at": "2026-12-23T16:49:48",
+  "base_model": "models/birlesik_v8s_640.pt",
+  "data": "C:\\Users\\emin_\\OneDrive\\Desktop\\GrupProjesi\\VisQC\\data\\neu_severstal_baski\\data.yaml",
+  "epochs": 35,
+  "imgsz": 640,
+  "batch": 16,
+  "seed": 42,
+  "run_dir": "C:\\Users\\emin_\\OneDrive\\Desktop\\GrupProjesi\\VisQC\\runs\\train\\baski_v8s_640_uzun",
+  "system": {
+    "os": "Windows 11 (10.0.26300)",
+    "python": "3.12.16",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "logical_cores": 20,
+    "device": "0",
+    "cuda_visible_devices": null,
+    "torch": "2.14.1+cu126",
+    "torch_threads": 1,
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "ultralytics": "8.4.230"
+  }
+}

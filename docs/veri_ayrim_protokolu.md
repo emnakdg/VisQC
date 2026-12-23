@@ -1,6 +1,6 @@
 # Veri Ayrım Protokolü
 
-VisQC · Sürüm 3 · 17 Aralık 2026 (ilk sürüm: 8 Aralık 2026)
+VisQC · Sürüm 4 · 23 Aralık 2026 (ilk sürüm: 8 Aralık 2026)
 Amaç: Model başarımının, modelin eğitimde hiç görmediği verilerle ve sızıntı olmadan ölçülmesini güvence altına almak.
 
 ## 1. Veri kaynakları
@@ -48,7 +48,7 @@ toplam 1.260 / 180 / 360. Bölümler arası birebir ya da benzer kopya: **yok**.
 | Test (%20) | **Yalnızca nihai ölçüm**, her model için bir kez | Eşik ayarı, model seçimi, tekrar tekrar deneme |
 | D2 gerçek görüntüler | Yalnızca S2/S5 testleri | Eğitim, ince ayar, eşik ayarı |
 
-- Karar eşikleri (`defect_conf = 0,21`; 17.12.2026'ya kadar 0,50, `frames_per_part = 5`, `min_defect_frames = 2`) **teste başlamadan önce**
+- Karar eşikleri (`defect_conf = 0,26`; 23.12.2026'ya kadar 0,21, 17.12.2026'ya kadar 0,50; `frames_per_part = 5`, `min_defect_frames = 2`) **teste başlamadan önce**
   sabitlenir ve `configs/default.yaml` dosyasında kayıtlıdır. Değiştirilirse yeni sürüm olarak raporlanır ve
   test yeniden yapılır.
 - Gerçek görüntülerle ince ayar (fine-tuning) yapılmasına karar verilirse, ince ayar için **ayrı parçalar**
@@ -62,6 +62,17 @@ olarak belirtilecektir. Önlem olarak kamera testi için yeni kart seti hazırla
 **Sürüm 3 (17.12.2026):** Canlı model, NEU-DET ve Severstal ile eğitilen `birlesik_v8s_640` oldu. `defect_conf` 0,50'den
 0,21'e alındı; değer yalnızca doğrulama verisinde seçildi ve kullanılmamış 1.000 görüntüde ölçüldü
 (`reports/S8_birlesik_model.md`). Kartların kaynak görüntüleri yeni eğitime girmedi. Bu ayar kart çekiminden önce sabitlendi.
+
+**Sürüm 4 (23.12.2026) — kameraya uyarlama:** Kalibrasyon kartlarının kamera görüntüsünde `birlesik_v8s_640` hatalı ile
+sağlamı ayıramadı (gündüz çekiminde AUC ≈ 0,5) ve hiçbir ön işleme ayarı bunu düzeltmedi. Model, eğitim görüntülerinin
+"basılıp telefonla çekilmiş" benzetimiyle ek eğitildi (`scripts/prepare_print_sim.py` → `baski2_v8s_640`).
+- Eğitime NEU test görüntüsü ve kart fotoğrafı girmedi; S1 bu yüzden sızıntısızdır. Fotoğraflardan yalnızca baskı dokusu
+  (9 sağlam S2 kalibrasyon kartı, iki ışık) ve ton eğrisi (30 S2 kalibrasyon kartı) alındı.
+- Kalibrasyonun 30 S2 kartı "eğitim", 20 S5 kartı "ayar" rolündedir (`data/kalibrasyon/kart_kodlari.csv`). Model, σ = 1,0,
+  giriş boyutu 512 ve `defect_conf = 0,26` ayar kartlarında seçildi. Aynı kartlar birden çok kararda kullanıldığı için
+  buradaki doğruluk (≈ %94-95) iyimserdir ve **sonuç olarak raporlanmaz**.
+- Asıl kartlarda (`print_cards/`) model çalıştırılmadı; ortak kaynak görüntü yok. Bu noktadan sonra model, eşik ve ön işleme
+  değiştirilmez.
 
 ## 4. D2 gerçek görüntü kuralları
 
@@ -83,7 +94,7 @@ olarak belirtilecektir. Önlem olarak kamera testi için yeni kart seti hazırla
 - **Ön işleme (19.12.2026):** İlk denemede model 6 kalibrasyon kartının hepsine KABUL verdi; aynı kartların dijital
   hallerinde hatalı üç kartı da buluyordu. Neden: baskıdaki yazıcı nokta deseni ve telefonun keskinleştirmesi. Bu yüzden
   modelden önce kartın görüntü bölümüne kırpma, gri tona çevirme ve Gauss yumuşatma eklendi (`preprocess`,
-  `visqc/preprocess.py`). Model ve eşik (0,21) değişmedi. Yumuşatma değeri yalnızca kalibrasyon kartlarında seçilir;
+  `visqc/preprocess.py`). Yumuşatma değeri yalnızca kalibrasyon kartlarında seçilir;
   asıl kartlar çekilmeden önce sabitlenir ve sonra değiştirilmez.
 - D2 klasörünün D1 eğitim kümesiyle kopya içermediği denetlenir:
   `python scripts/check_leakage.py --extra data/real`
