@@ -1,0 +1,62 @@
+{
+  "scenario": "S3_speed",
+  "measured_at": "2026-12-25T15:54:58",
+  "model": "baski2_v8s_640@512",
+  "weights": "C:\\Users\\emin_\\OneDrive\\Desktop\\GrupProjesi\\VisQC\\models\\baski2_v8s_640.pt",
+  "imgsz": 512,
+  "device": "0",
+  "source": "1",
+  "frame_resolution": "504x720",
+  "camera_backend": "MSMF",
+  "preprocess": {
+    "enabled": true,
+    "card_crop": true,
+    "diff_ratio": 0.1,
+    "detail_min": 0.02,
+    "detail_factor": 1.6,
+    "square": true,
+    "margin": 0.03,
+    "min_area_ratio": 0.08,
+    "gray": true,
+    "blur_sigma": 1.0
+  },
+  "camera_resolution": "1280x720",
+  "camera_crop": [
+    388,
+    0,
+    504,
+    720
+  ],
+  "camera_threaded": true,
+  "camera_frames_dropped": 114,
+  "duration_s": 300.0,
+  "frames": 6434,
+  "fps_mean": 21.44,
+  "infer_ms": {
+    "mean": 16.11,
+    "p50": 14.85,
+    "p95": 25.6,
+    "max": 39.95
+  },
+  "end_to_end_ms": {
+    "mean": 46.62,
+    "p50": 41.64,
+    "p95": 78.39,
+    "max": 119.43
+  },
+  "target_fps_cpu": 10.0,
+  "pass": null,
+  "system": {
+    "os": "Windows 11 (10.0.26300)",
+    "python": "3.12.16",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "logical_cores": 20,
+    "device": "0",
+    "cuda_visible_devices": null,
+    "torch": "2.14.1+cu126",
+    "torch_threads": 14,
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "ultralytics": "8.4.230"
+  }
+}

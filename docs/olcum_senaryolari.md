@@ -34,9 +34,12 @@ tespit başarımını ne ölçüde etkiler?* (S2'de yanıtlanır.)
 
   | Kod | Koşul | Açıklama |
   |---|---|---|
-  | L1_led | Kontrollü | Kamera üstünde/yanında beyaz LED, dış ışık kapalı ya da kutu içinde |
-  | L2_oda | Ortam | Yalnızca tavan/oda ışığı |
-  | L3_los | Zayıf / yandan | Loş ortam ya da tek yandan gelen ışık (gölge, parlama) |
+  | L0_gun | Gün ışığı | Perde açık, tavan ışığı kapalı (137 lux) |
+  | L1_gun_tavan | Gün ışığı + tavan | Perde açık, tavan ışığı açık (185 lux) |
+  | L2_oda | Yalnızca tavan | Perde kapalı, tavan ışığı açık (37 lux) |
+
+  Koşullar 25.12.2026'da, model kartlarda çalıştırılmadan önce değiştirildi: L1_led ve L3_los planı (masa lambası, loş ışık)
+  kamerada karanlık ve kumlu görüntü beklendiği için bırakıldı.
 
 - **Örnek sayısı:** Her koşulda **en az 30 bağımsız** görüntü (≥ 15 OK + ≥ 15 NOK) → toplam ≥ 90.
 - **Kamera ve düzenek (19.12.2026):** Telefon arka kamerası, Windows "Mobil cihazlar" bağlantısıyla
@@ -50,7 +53,7 @@ tespit başarımını ne ölçüde etkiler?* (S2'de yanıtlanır.)
   **yanlış kabul** (hatalı parça KABUL), **yanlış ret** (sağlam parça RED), **kaçırma oranı** = yanlış kabul / hatalı parça sayısı.
 - **Komutlar:**
   ```
-  python scripts/capture_images.py --lighting L1_led   # her koşul için tekrarlanır
+  python scripts/capture_images.py --lighting L2_oda   # her koşul için tekrarlanır
   python scripts/check_leakage.py --extra data/real
   python scripts/evaluate_parts.py --weights models/baski2_v8s_640.pt --resolutions native,252x360
   ```
@@ -76,7 +79,7 @@ tespit başarımını ne ölçüde etkiler?* (S2'de yanıtlanır.)
   alandan çıkarılıp yeniden konur). Operatör her yerleşimi bir sayım çizelgesine işler.
 - **Kabul:** Oturumdaki veritabanı kayıt sayısı = 100; her kaydın tekil muayene kimliği ve KABUL/RED kararı var;
   aynı yerleşim için ikinci kayıt yok.
-- **Komut:** `python app/live_inspection.py --lighting L1_led`, ardından panelde ya da CSV'de sayım.
+- **Komut:** `python app/live_inspection.py --lighting L2_oda`, ardından panelde ya da CSV'de sayım.
 
 ## S5 — Final canlı gösterim (30 Aralık 2026)
 

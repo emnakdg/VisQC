@@ -23,9 +23,9 @@ kamera (telefon) → kırpma → kart bulma + gri + yumuşatma → YOLOv8 → 5 
 | Ölçüt | Hedef | Durum |
 |---|---|---|
 | Test bölümünde mAP@0.5 (mAP@0.5:0.95 ayrıca) | ≥ 0,70 | 0,753 / 0,443 ✅ |
-| CPU'da, GPU gizli, kamerayla 5 dk | ≥ 10 FPS | Eski ayarla 13,3 FPS; yeni ayarla **yeniden ölçülecek** |
-| Bağımsız OK/NOK parça testi doğruluğu | ≥ %90 | Dijital: 0,929; **kamerayla henüz ölçülmedi** |
-| Gerçek/temsilî kamera görüntüsü, 3 ışık koşulu | ≥ 30 görüntü | Çekilmedi |
+| CPU'da, GPU gizli, kamerayla 5 dk | ≥ 10 FPS | **11,8 FPS** ✅ (25.12, canlı model); GPU'da 21,4 FPS (kamera sınırlıyor) |
+| Bağımsız OK/NOK parça testi doğruluğu | ≥ %90 | Dijital: 0,929 (uyarlama öncesi model); **kamerayla 0,856, sağlanmadı** (25.12, `reports/S2_sonuc_ozeti.md`) |
+| Gerçek/temsilî kamera görüntüsü, 3 ışık koşulu | ≥ 30 görüntü | 90 kare (30 kart × 3 ışık) ✅ |
 | 100 parça yerleştirmede 100 tekil kayıt (S4) | 100/100 | Yapılmadı |
 | Final gösterimi (S5) | 20'de ≥ 17 doğru | Yapılmadı |
 | IEEE kaynakça | ≥ 10 yayın | 17 kaynak, `docs/kaynakca.md` |
@@ -33,7 +33,7 @@ kamera (telefon) → kırpma → kart bulma + gri + yumuşatma → YOLOv8 → 5 
 Hocanın ara kontrolden sonraki ek istekleri (kâğıt ↔ metal sınırlılığı, lux ölçümü, çatlak analizi,
 farklı veri seti etkisi, mümkünse gerçek metal deneyi) `docs/ilerleme_durumu.md` tablosunda takip edilir.
 
-## Şu anki durum (23.12.2026)
+## Şu anki durum (25.12.2026)
 
 1. Model: `models/baski2_v8s_640.pt` (YOLOv8s; NEU-DET + Severstal, ardından baskı benzetimiyle ek eğitim).
    Giriş 512, `blur_sigma` 1,0, `decision.defect_conf` 0,26. **Bu ayarlar sabittir.**
@@ -41,8 +41,8 @@ farklı veri seti etkisi, mümkünse gerçek metal deneyi) `docs/ilerleme_durumu
    gri fon üzerinde aşağı bakar. `camera.crop` iki yandaki siyah şeritleri atar (kare 504×720).
 3. Neden ek eğitim: önceki model (`birlesik_v8s_640`) basılı kartın kamera görüntüsünde hatalıyı sağlamdan ayıramadı;
    ön işleme bunu düzeltmedi (ayrıntı: protokol, Sürüm 4).
-4. **Sıradaki adım:** CPU hızının kamerayla 5 dk yeniden ölçülmesi, sonra asıl 30 S2 kartı × 3 ışık (lux ölçümüyle).
-5. Sonra: S4, S5, GPU ölçümü, gerçek sac denemesi (modelin sınırını göstermek için), rapor.
+4. S2 kart çekimi ve hız ölçümleri bitti (25.12). Sonuca bakılıp model ya da eşik **değiştirilmez**.
+5. **Sıradaki adım:** S4 (D kartlarıyla), S5, rapor ve sunum.
 
 ## Bozulmaması gereken kurallar
 
